@@ -1,0 +1,11 @@
+Warehouse replenishment
+Check stock [n1]
+    └── Inventory snapshot: Forecast demand [n2]
+        └── Demand forecast: Compare threshold [n3]
+            ├── Below target: Request replenishment [n4]
+            │   └── Order approved: Receive shipment [n5]
+            │       └── Checked: Update inventory [n6]
+            │           └── Inventory updated: ↪ Check stock [n1]
+            └── Stock sufficient: Wait for review [n7]
+                └── Review cycle: Review forecast [n8]
+                    └── Forecast revised: ↪ Forecast demand [n2]

@@ -1,0 +1,19 @@
+flowchart LR
+  %% Software release
+  n0["Code change"]
+  n1["Run checks"]
+  n2["Build package"]
+  n3["Review release"]
+  n4["Deploy safely"]
+  n5["Verify service"]
+  n6["Correct failure"]
+  n7["Stop release"]
+  n0 -->|Commit| n1
+  n1 -->|Pass| n2
+  n1 -->|Fail| n6
+  n2 -->|Package ready| n3
+  n3 -->|Approved| n4
+  n3 -->|Rejected| n7
+  n4 -->|Release| n5
+  n5 -->|Issue found| n6
+  n6 -->|Retry| n1

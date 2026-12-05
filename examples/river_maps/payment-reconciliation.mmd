@@ -1,0 +1,19 @@
+flowchart LR
+  %% Payment reconciliation
+  n0["Import statements"]
+  n1["Match transactions"]
+  n2["Auto-match"]
+  n3["Manual review"]
+  n4["Record adjustment"]
+  n5["Close period"]
+  n6["Flag missing record"]
+  n7["Resolve difference"]
+  n0 -->|Statements loaded| n1
+  n1 -->|Exact match| n2
+  n1 -->|Difference found| n3
+  n1 -->|No record| n6
+  n3 -->|Adjustment approved| n4
+  n3 -->|Record located| n7
+  n6 -->|Source located| n7
+  n7 -->|Balanced| n5
+  n2 -->|Matched| n5

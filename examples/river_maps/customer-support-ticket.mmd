@@ -1,0 +1,20 @@
+flowchart LR
+  %% Customer support ticket
+  n0["Receive request"]
+  n1["Classify issue"]
+  n2["Send known answer"]
+  n3["Assign specialist"]
+  n4["Investigate"]
+  n5["Resolve request"]
+  n6["Customer confirms"]
+  n7["Reopen ticket"]
+  n0 -->|Create ticket| n1
+  n1 -->|Known issue| n2
+  n1 -->|Needs specialist| n3
+  n2 -->|Helpful| n6
+  n2 -->|Not solved| n3
+  n3 -->|Accepted| n4
+  n4 -->|Solution found| n5
+  n4 -->|More expertise| n3
+  n5 -->|Ask customer| n6
+  n6 -->|Still broken| n7

@@ -1,0 +1,10 @@
+Machine learning inference
+Receive request [n1]
+    └── Received: Validate input [n2]
+        ├── Valid: Build features [n3]
+        │   └── Features ready: Run model [n4]
+        │       └── Prediction ready: Check output [n5]
+        │           ├── Within policy: Return result [n6]
+        │           └── Needs fallback: Use safe fallback [n7]
+        │               └── Safe result: ↪ Return result [n6]
+        └── Invalid: Reject request [n8]

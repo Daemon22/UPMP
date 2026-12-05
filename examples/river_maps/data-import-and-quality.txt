@@ -1,0 +1,10 @@
+Data import and quality
+Data source [n1]
+    └── Scheduled import: Collect records [n2]
+        └── Collected: Validate fields [n3]
+            ├── Valid: Clean records [n4]
+            │   └── Clean: Add context [n5]
+            │       └── Ready: Publish dataset [n6]
+            └── Invalid: Quarantine invalid rows [n7]
+                └── Correct source: Correct source [n8]
+                    └── Retry import: ↪ Collect records [n2]

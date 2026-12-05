@@ -1,0 +1,12 @@
+Customer support ticket
+Receive request [n1]
+    └── Create ticket: Classify issue [n2]
+        ├── Known issue: Send known answer [n3]
+        │   ├── Helpful: Customer confirms [n7]
+        │   │   └── Still broken: Reopen ticket [n8]
+        │   └── Not solved: Assign specialist [n4]
+        │       └── Accepted: Investigate [n5]
+        │           ├── Solution found: Resolve request [n6]
+        │           │   └── Ask customer: ↪ Customer confirms [n7]
+        │           └── More expertise: ↪ Assign specialist [n4]
+        └── Needs specialist: ↪ Assign specialist [n4]

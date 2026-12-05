@@ -1,0 +1,20 @@
+flowchart LR
+  %% Backup and restore
+  n0["Start backup"]
+  n1["Capture snapshot"]
+  n2["Verify archive"]
+  n3["Store copy"]
+  n4["Report backup issue"]
+  n5["Request restore"]
+  n6["Inspect restore point"]
+  n7["Restore files"]
+  n8["Validate service"]
+  n0 -->|Scheduled| n1
+  n1 -->|Snapshot ready| n2
+  n2 -->|Checksums match| n3
+  n2 -->|Mismatch| n4
+  n4 -->|Retry| n1
+  n3 -->|Restore requested| n5
+  n5 -->|Choose point| n6
+  n6 -->|Selected| n7
+  n7 -->|Files restored| n8

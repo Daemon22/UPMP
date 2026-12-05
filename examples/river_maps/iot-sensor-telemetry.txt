@@ -1,0 +1,10 @@
+IoT sensor telemetry
+Sensor reading [n1]
+    └── Transmit: Gateway receive [n2]
+        ├── Receive payload: Authenticate device [n3]
+        │   ├── Trusted device: Normalize units [n4]
+        │   │   └── Valid reading: Store reading [n5]
+        │   │       └── Threshold exceeded: Raise threshold alert [n6]
+        │   └── Unrecognized: Reject unknown device [n8]
+        └── Network unavailable: Retry delivery [n7]
+            └── Reconnect: ↪ Gateway receive [n2]

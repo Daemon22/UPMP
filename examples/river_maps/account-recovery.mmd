@@ -1,0 +1,18 @@
+flowchart LR
+  %% Account recovery
+  n0["Request recovery"]
+  n1["Find account"]
+  n2["Send one-time link"]
+  n3["Verify link"]
+  n4["Set new password"]
+  n5["Sign in"]
+  n6["No matching account"]
+  n7["Link expired"]
+  n0 -->|Submit address| n1
+  n1 -->|Account found| n2
+  n1 -->|No match| n6
+  n2 -->|Open link| n3
+  n3 -->|Valid link| n4
+  n3 -->|Expired| n7
+  n7 -->|Try again| n0
+  n4 -->|Updated| n5

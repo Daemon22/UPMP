@@ -1,0 +1,10 @@
+Appointment booking
+Request appointment [n1]
+    └── Choose service: Check availability [n2]
+        ├── Slot available: Reserve time [n3]
+        │   └── Hold slot: Send confirmation [n4]
+        │       ├── Confirmed: Send reminder [n5]
+        │       │   └── Attended: Appointment attended [n6]
+        │       └── Cancelled: Cancel booking [n8]
+        └── No slot: Choose another time [n7]
+            └── Try again: ↪ Check availability [n2]

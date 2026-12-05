@@ -1,0 +1,11 @@
+Content publishing
+Create draft [n1]
+    └── Submit draft: Editorial review [n2]
+        ├── Approved: Rights review [n3]
+        │   ├── Rights cleared: Schedule release [n4]
+        │   │   └── Release time: Publish content [n5]
+        │   │       └── Live: Measure response [n6]
+        │   └── Permission unclear: Hold publication [n8]
+        │       └── Resolve rights: ↪ Rights review [n3]
+        └── Changes requested: Revise draft [n7]
+            └── Resubmit: ↪ Editorial review [n2]

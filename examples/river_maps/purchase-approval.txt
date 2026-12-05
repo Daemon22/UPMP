@@ -1,0 +1,10 @@
+Purchase approval
+Submit purchase [n1]
+    └── New request: Check budget [n2]
+        ├── Within budget: Manager review [n3]
+        │   ├── Approved: Finance review [n4]
+        │   │   ├── Approved: Place order [n5]
+        │   │   │   └── Delivered: Confirm delivery [n6]
+        │   │   └── Needs changes: Revise request [n7]
+        │   └── Declined: Decline request [n8]
+        └── Over budget: ↪ Revise request [n7]

@@ -1,0 +1,18 @@
+flowchart LR
+  %% IoT sensor telemetry
+  n0["Sensor reading"]
+  n1["Gateway receive"]
+  n2["Authenticate device"]
+  n3["Normalize units"]
+  n4["Store reading"]
+  n5["Raise threshold alert"]
+  n6["Retry delivery"]
+  n7["Reject unknown device"]
+  n0 -->|Transmit| n1
+  n1 -->|Receive payload| n2
+  n1 -->|Network unavailable| n6
+  n6 -->|Reconnect| n1
+  n2 -->|Trusted device| n3
+  n2 -->|Unrecognized| n7
+  n3 -->|Valid reading| n4
+  n4 -->|Threshold exceeded| n5

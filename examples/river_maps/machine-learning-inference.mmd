@@ -1,0 +1,18 @@
+flowchart LR
+  %% Machine learning inference
+  n0["Receive request"]
+  n1["Validate input"]
+  n2["Build features"]
+  n3["Run model"]
+  n4["Check output"]
+  n5["Return result"]
+  n6["Use safe fallback"]
+  n7["Reject request"]
+  n0 -->|Received| n1
+  n1 -->|Valid| n2
+  n1 -->|Invalid| n7
+  n2 -->|Features ready| n3
+  n3 -->|Prediction ready| n4
+  n4 -->|Within policy| n5
+  n4 -->|Needs fallback| n6
+  n6 -->|Safe result| n5

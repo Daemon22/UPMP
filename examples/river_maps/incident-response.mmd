@@ -1,0 +1,18 @@
+flowchart LR
+  %% Incident response
+  n0["Detect alert"]
+  n1["Triage severity"]
+  n2["Contain impact"]
+  n3["Notify owners"]
+  n4["Mitigate cause"]
+  n5["Restore service"]
+  n6["Review incident"]
+  n7["Escalate response"]
+  n0 -->|Alert received| n1
+  n1 -->|High severity| n2
+  n1 -->|Standard response| n3
+  n1 -->|Critical| n7
+  n2 -->|Impact contained| n4
+  n3 -->|Owners engaged| n4
+  n4 -->|Cause addressed| n5
+  n5 -->|Service restored| n6

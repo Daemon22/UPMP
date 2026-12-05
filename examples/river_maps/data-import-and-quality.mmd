@@ -1,0 +1,18 @@
+flowchart LR
+  %% Data import and quality
+  n0["Data source"]
+  n1["Collect records"]
+  n2["Validate fields"]
+  n3["Clean records"]
+  n4["Add context"]
+  n5["Publish dataset"]
+  n6["Quarantine invalid rows"]
+  n7["Correct source"]
+  n0 -->|Scheduled import| n1
+  n1 -->|Collected| n2
+  n2 -->|Valid| n3
+  n2 -->|Invalid| n6
+  n6 -->|Correct source| n7
+  n7 -->|Retry import| n1
+  n3 -->|Clean| n4
+  n4 -->|Ready| n5

@@ -1,0 +1,11 @@
+Document signing
+Prepare document [n1]
+    └── Draft ready: Validate fields [n2]
+        ├── Valid: Invite signers [n3]
+        │   ├── Invitation opened: First signer [n4]
+        │   │   └── First signature: Final signer [n5]
+        │   │       └── All signatures: Complete signing [n6]
+        │   └── No response: Invitation expires [n8]
+        │       └── Invite again: ↪ Invite signers [n3]
+        └── Missing details: Correct document [n7]
+            └── Resubmit: ↪ Validate fields [n2]

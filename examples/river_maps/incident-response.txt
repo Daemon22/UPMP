@@ -1,0 +1,10 @@
+Incident response
+Detect alert [n1]
+    └── Alert received: Triage severity [n2]
+        ├── High severity: Contain impact [n3]
+        │   └── Impact contained: Mitigate cause [n5]
+        │       └── Cause addressed: Restore service [n6]
+        │           └── Service restored: Review incident [n7]
+        ├── Standard response: Notify owners [n4]
+        │   └── Owners engaged: ↪ Mitigate cause [n5]
+        └── Critical: Escalate response [n8]

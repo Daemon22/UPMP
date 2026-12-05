@@ -1,0 +1,11 @@
+Software release
+Code change [n1]
+    └── Commit: Run checks [n2]
+        ├── Pass: Build package [n3]
+        │   └── Package ready: Review release [n4]
+        │       ├── Approved: Deploy safely [n5]
+        │       │   └── Release: Verify service [n6]
+        │       │       └── Issue found: Correct failure [n7]
+        │       │           └── Retry: ↪ Run checks [n2]
+        │       └── Rejected: Stop release [n8]
+        └── Fail: ↪ Correct failure [n7]

@@ -1,0 +1,11 @@
+Backup and restore
+Start backup [n1]
+    └── Scheduled: Capture snapshot [n2]
+        └── Snapshot ready: Verify archive [n3]
+            ├── Checksums match: Store copy [n4]
+            │   └── Restore requested: Request restore [n6]
+            │       └── Choose point: Inspect restore point [n7]
+            │           └── Selected: Restore files [n8]
+            │               └── Files restored: Validate service [n9]
+            └── Mismatch: Report backup issue [n5]
+                └── Retry: ↪ Capture snapshot [n2]

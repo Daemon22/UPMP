@@ -1,0 +1,22 @@
+flowchart LR
+  %% Online order fulfillment
+  n0["Browse products"]
+  n1["Add to basket"]
+  n2["Review checkout"]
+  n3["Authorize payment"]
+  n4["Payment confirmed"]
+  n5["Pack order"]
+  n6["Ship parcel"]
+  n7["Delivery confirmed"]
+  n8["Payment review"]
+  n9["Cancel order"]
+  n0 -->|Choose item| n1
+  n1 -->|Continue| n2
+  n2 -->|Submit payment| n3
+  n3 -->|Approved| n4
+  n3 -->|Review needed| n8
+  n8 -->|Release hold| n4
+  n4 -->|Fulfil| n5
+  n5 -->|Dispatch| n6
+  n6 -->|Delivered| n7
+  n8 -->|Declined| n9

@@ -238,6 +238,24 @@ controls (`chattr +a`), WORM storage, or an external transparency log.
 Full threat model and remaining limitations are documented in the
 `UPMP/audit.py` module docstring.
 
+## Scan a local project without AI
+
+UPMP includes an offline project scanner for recognized declarations. It reads
+local Python and JavaScript/TypeScript imports, `package.json` script order,
+and GitHub Actions job dependencies and step names. It does not execute project
+code or send source to a model or network service:
+
+```bash
+python -m pip install .
+upmp-scan ./my-project --output process-map.json
+upmp-map process-map.json --format tree
+```
+
+The scanner reports declared structure only. It does not guess business
+meaning, runtime call order, or behavior that is not explicit in the source.
+See [docs/PROJECT_SCANNER.md](docs/PROJECT_SCANNER.md) for supported inputs
+and limits.
+
 ## Current limits
 
 - The numeric `MonitoringEngine` scores are heuristics. The typed `VerificationPolicy` is the hard pass/fail/indeterminate path.

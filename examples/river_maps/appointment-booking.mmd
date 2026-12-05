@@ -1,0 +1,18 @@
+flowchart LR
+  %% Appointment booking
+  n0["Request appointment"]
+  n1["Check availability"]
+  n2["Reserve time"]
+  n3["Send confirmation"]
+  n4["Send reminder"]
+  n5["Appointment attended"]
+  n6["Choose another time"]
+  n7["Cancel booking"]
+  n0 -->|Choose service| n1
+  n1 -->|Slot available| n2
+  n1 -->|No slot| n6
+  n2 -->|Hold slot| n3
+  n3 -->|Confirmed| n4
+  n4 -->|Attended| n5
+  n3 -->|Cancelled| n7
+  n6 -->|Try again| n1

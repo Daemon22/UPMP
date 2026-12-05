@@ -1,0 +1,19 @@
+flowchart LR
+  %% Content publishing
+  n0["Create draft"]
+  n1["Editorial review"]
+  n2["Rights review"]
+  n3["Schedule release"]
+  n4["Publish content"]
+  n5["Measure response"]
+  n6["Revise draft"]
+  n7["Hold publication"]
+  n0 -->|Submit draft| n1
+  n1 -->|Approved| n2
+  n1 -->|Changes requested| n6
+  n6 -->|Resubmit| n1
+  n2 -->|Rights cleared| n3
+  n2 -->|Permission unclear| n7
+  n3 -->|Release time| n4
+  n4 -->|Live| n5
+  n7 -->|Resolve rights| n2

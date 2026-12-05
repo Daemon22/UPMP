@@ -1,0 +1,18 @@
+flowchart LR
+  %% Purchase approval
+  n0["Submit purchase"]
+  n1["Check budget"]
+  n2["Manager review"]
+  n3["Finance review"]
+  n4["Place order"]
+  n5["Confirm delivery"]
+  n6["Revise request"]
+  n7["Decline request"]
+  n0 -->|New request| n1
+  n1 -->|Within budget| n2
+  n1 -->|Over budget| n6
+  n2 -->|Approved| n3
+  n2 -->|Declined| n7
+  n3 -->|Approved| n4
+  n3 -->|Needs changes| n6
+  n4 -->|Delivered| n5

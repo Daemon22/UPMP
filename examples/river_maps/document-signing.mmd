@@ -1,0 +1,19 @@
+flowchart LR
+  %% Document signing
+  n0["Prepare document"]
+  n1["Validate fields"]
+  n2["Invite signers"]
+  n3["First signer"]
+  n4["Final signer"]
+  n5["Complete signing"]
+  n6["Correct document"]
+  n7["Invitation expires"]
+  n0 -->|Draft ready| n1
+  n1 -->|Valid| n2
+  n1 -->|Missing details| n6
+  n6 -->|Resubmit| n1
+  n2 -->|Invitation opened| n3
+  n2 -->|No response| n7
+  n7 -->|Invite again| n2
+  n3 -->|First signature| n4
+  n4 -->|All signatures| n5

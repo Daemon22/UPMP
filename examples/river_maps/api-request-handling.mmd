@@ -1,0 +1,18 @@
+flowchart LR
+  %% API request handling
+  n0["Receive API call"]
+  n1["Authenticate caller"]
+  n2["Check rate limit"]
+  n3["Validate payload"]
+  n4["Run operation"]
+  n5["Return response"]
+  n6["Reject request"]
+  n7["Ask caller to retry"]
+  n0 -->|HTTPS request| n1
+  n1 -->|Credentials valid| n2
+  n1 -->|Credentials invalid| n6
+  n2 -->|Within limit| n3
+  n2 -->|Rate limited| n7
+  n3 -->|Payload valid| n4
+  n3 -->|Payload invalid| n6
+  n4 -->|Complete| n5

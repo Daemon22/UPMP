@@ -1,0 +1,3051 @@
+{
+  "format_version": 1,
+  "processes": {
+    "API request handling": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Receive API call",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Authenticate caller",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Check rate limit",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Validate payload",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Run operation",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Return response",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Reject request",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Ask caller to retry",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "HTTPS request",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Credentials valid",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n7",
+            "label": "Credentials invalid",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Within limit",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n8",
+            "label": "Rate limited",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Payload valid",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n7",
+            "label": "Payload invalid",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "Complete",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n6",
+          "n7",
+          "n8"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n2": {
+            "x": 292,
+            "y": 48
+          },
+          "n3": {
+            "x": 536,
+            "y": 48
+          },
+          "n8": {
+            "x": 780,
+            "y": 48
+          },
+          "n4": {
+            "x": 780,
+            "y": 180
+          },
+          "n7": {
+            "x": 1024,
+            "y": 48
+          },
+          "n5": {
+            "x": 1024,
+            "y": 180
+          },
+          "n6": {
+            "x": 1268,
+            "y": 48
+          }
+        },
+        "width": 1512,
+        "height": 312
+      }
+    },
+    "Account recovery": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Request recovery",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Find account",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Send one-time link",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Verify link",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Set new password",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Sign in",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "No matching account",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Link expired",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Submit address",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Account found",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n7",
+            "label": "No match",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Open link",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Valid link",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n8",
+            "label": "Expired",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n8",
+            "target": "n1",
+            "label": "Try again",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "Updated",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n6",
+          "n7"
+        ],
+        "positions": {
+          "n2": {
+            "x": 48,
+            "y": 48
+          },
+          "n8": {
+            "x": 48,
+            "y": 180
+          },
+          "n1": {
+            "x": 48,
+            "y": 312
+          },
+          "n3": {
+            "x": 48,
+            "y": 444
+          },
+          "n4": {
+            "x": 48,
+            "y": 576
+          },
+          "n7": {
+            "x": 292,
+            "y": 48
+          },
+          "n5": {
+            "x": 292,
+            "y": 180
+          },
+          "n6": {
+            "x": 536,
+            "y": 48
+          }
+        },
+        "width": 780,
+        "height": 708
+      }
+    },
+    "Appointment booking": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Request appointment",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Check availability",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Reserve time",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Send confirmation",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Send reminder",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Appointment attended",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Choose another time",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Cancel booking",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Choose service",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Slot available",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n7",
+            "label": "No slot",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Hold slot",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Confirmed",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "Attended",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n8",
+            "label": "Cancelled",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n7",
+            "target": "n2",
+            "label": "Try again",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n6",
+          "n8"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n2": {
+            "x": 292,
+            "y": 48
+          },
+          "n7": {
+            "x": 292,
+            "y": 180
+          },
+          "n3": {
+            "x": 536,
+            "y": 48
+          },
+          "n4": {
+            "x": 780,
+            "y": 48
+          },
+          "n8": {
+            "x": 1024,
+            "y": 48
+          },
+          "n5": {
+            "x": 1024,
+            "y": 180
+          },
+          "n6": {
+            "x": 1268,
+            "y": 48
+          }
+        },
+        "width": 1512,
+        "height": 312
+      }
+    },
+    "Backup and restore": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Start backup",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Capture snapshot",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Verify archive",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Store copy",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Report backup issue",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Request restore",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Inspect restore point",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Restore files",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n9",
+            "label": "Validate service",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Scheduled",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Snapshot ready",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Checksums match",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n5",
+            "label": "Mismatch",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n2",
+            "label": "Retry",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n6",
+            "label": "Restore requested",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n6",
+            "target": "n7",
+            "label": "Choose point",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n7",
+            "target": "n8",
+            "label": "Selected",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n8",
+            "target": "n9",
+            "label": "Files restored",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n9",
+          "n5"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n2": {
+            "x": 292,
+            "y": 48
+          },
+          "n5": {
+            "x": 292,
+            "y": 180
+          },
+          "n3": {
+            "x": 292,
+            "y": 312
+          },
+          "n4": {
+            "x": 536,
+            "y": 48
+          },
+          "n6": {
+            "x": 780,
+            "y": 48
+          },
+          "n7": {
+            "x": 1024,
+            "y": 48
+          },
+          "n8": {
+            "x": 1268,
+            "y": 48
+          },
+          "n9": {
+            "x": 1512,
+            "y": 48
+          }
+        },
+        "width": 1756,
+        "height": 444
+      }
+    },
+    "Content publishing": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Create draft",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Editorial review",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Rights review",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Schedule release",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Publish content",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Measure response",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Revise draft",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Hold publication",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Submit draft",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Approved",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n7",
+            "label": "Changes requested",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n7",
+            "target": "n2",
+            "label": "Resubmit",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Rights cleared",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n8",
+            "label": "Permission unclear",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Release time",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "Live",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n8",
+            "target": "n3",
+            "label": "Resolve rights",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n6",
+          "n8"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n2": {
+            "x": 292,
+            "y": 48
+          },
+          "n7": {
+            "x": 292,
+            "y": 180
+          },
+          "n8": {
+            "x": 536,
+            "y": 48
+          },
+          "n3": {
+            "x": 536,
+            "y": 180
+          },
+          "n4": {
+            "x": 780,
+            "y": 48
+          },
+          "n5": {
+            "x": 1024,
+            "y": 48
+          },
+          "n6": {
+            "x": 1268,
+            "y": 48
+          }
+        },
+        "width": 1512,
+        "height": 312
+      }
+    },
+    "Customer support ticket": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Receive request",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Classify issue",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Send known answer",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Assign specialist",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Investigate",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Resolve request",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Customer confirms",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Reopen ticket",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Create ticket",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Known issue",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n4",
+            "label": "Needs specialist",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n7",
+            "label": "Helpful",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Not solved",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Accepted",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "Solution found",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n4",
+            "label": "More expertise",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n6",
+            "target": "n7",
+            "label": "Ask customer",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n7",
+            "target": "n8",
+            "label": "Still broken",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n7",
+          "n8"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n2": {
+            "x": 292,
+            "y": 48
+          },
+          "n3": {
+            "x": 536,
+            "y": 48
+          },
+          "n4": {
+            "x": 780,
+            "y": 48
+          },
+          "n5": {
+            "x": 780,
+            "y": 180
+          },
+          "n6": {
+            "x": 1024,
+            "y": 48
+          },
+          "n7": {
+            "x": 1268,
+            "y": 48
+          },
+          "n8": {
+            "x": 1512,
+            "y": 48
+          }
+        },
+        "width": 1756,
+        "height": 312
+      }
+    },
+    "Data import and quality": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Data source",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Collect records",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Validate fields",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Clean records",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Add context",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Publish dataset",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Quarantine invalid rows",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Correct source",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Scheduled import",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Collected",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Valid",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n7",
+            "label": "Invalid",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n7",
+            "target": "n8",
+            "label": "Correct source",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n8",
+            "target": "n2",
+            "label": "Retry import",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Clean",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "Ready",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n6",
+          "n7"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n2": {
+            "x": 292,
+            "y": 48
+          },
+          "n8": {
+            "x": 292,
+            "y": 180
+          },
+          "n7": {
+            "x": 292,
+            "y": 312
+          },
+          "n3": {
+            "x": 292,
+            "y": 444
+          },
+          "n4": {
+            "x": 536,
+            "y": 48
+          },
+          "n5": {
+            "x": 780,
+            "y": 48
+          },
+          "n6": {
+            "x": 1024,
+            "y": 48
+          }
+        },
+        "width": 1268,
+        "height": 576
+      }
+    },
+    "Document signing": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Prepare document",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Validate fields",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Invite signers",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "First signer",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Final signer",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Complete signing",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Correct document",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Invitation expires",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Draft ready",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Valid",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n7",
+            "label": "Missing details",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n7",
+            "target": "n2",
+            "label": "Resubmit",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Invitation opened",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n8",
+            "label": "No response",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n8",
+            "target": "n3",
+            "label": "Invite again",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "First signature",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "All signatures",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n6",
+          "n8"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n7": {
+            "x": 292,
+            "y": 48
+          },
+          "n2": {
+            "x": 292,
+            "y": 180
+          },
+          "n8": {
+            "x": 536,
+            "y": 48
+          },
+          "n3": {
+            "x": 536,
+            "y": 180
+          },
+          "n4": {
+            "x": 780,
+            "y": 48
+          },
+          "n5": {
+            "x": 1024,
+            "y": 48
+          },
+          "n6": {
+            "x": 1268,
+            "y": 48
+          }
+        },
+        "width": 1512,
+        "height": 312
+      }
+    },
+    "Incident response": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Detect alert",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Triage severity",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Contain impact",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Notify owners",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Mitigate cause",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Restore service",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Review incident",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Escalate response",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Alert received",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "High severity",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n4",
+            "label": "Standard response",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n8",
+            "label": "Critical",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n5",
+            "label": "Impact contained",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Owners engaged",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "Cause addressed",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n6",
+            "target": "n7",
+            "label": "Service restored",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n7",
+          "n8"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n2": {
+            "x": 292,
+            "y": 48
+          },
+          "n3": {
+            "x": 536,
+            "y": 48
+          },
+          "n8": {
+            "x": 536,
+            "y": 180
+          },
+          "n4": {
+            "x": 536,
+            "y": 312
+          },
+          "n5": {
+            "x": 780,
+            "y": 48
+          },
+          "n6": {
+            "x": 1024,
+            "y": 48
+          },
+          "n7": {
+            "x": 1268,
+            "y": 48
+          }
+        },
+        "width": 1512,
+        "height": 444
+      }
+    },
+    "IoT sensor telemetry": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Sensor reading",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Gateway receive",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Authenticate device",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Normalize units",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Store reading",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Raise threshold alert",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Retry delivery",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Reject unknown device",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Transmit",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Receive payload",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n7",
+            "label": "Network unavailable",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n7",
+            "target": "n2",
+            "label": "Reconnect",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Trusted device",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n8",
+            "label": "Unrecognized",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Valid reading",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "Threshold exceeded",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n5",
+          "n6",
+          "n8"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n2": {
+            "x": 292,
+            "y": 48
+          },
+          "n7": {
+            "x": 292,
+            "y": 180
+          },
+          "n3": {
+            "x": 536,
+            "y": 48
+          },
+          "n4": {
+            "x": 780,
+            "y": 48
+          },
+          "n8": {
+            "x": 780,
+            "y": 180
+          },
+          "n5": {
+            "x": 1024,
+            "y": 48
+          },
+          "n6": {
+            "x": 1268,
+            "y": 48
+          }
+        },
+        "width": 1512,
+        "height": 312
+      }
+    },
+    "Machine learning inference": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Receive request",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Validate input",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Build features",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Run model",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Check output",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Return result",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Use safe fallback",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Reject request",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Received",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Valid",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n8",
+            "label": "Invalid",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Features ready",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Prediction ready",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "Within policy",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n7",
+            "label": "Needs fallback",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n7",
+            "target": "n6",
+            "label": "Safe result",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n6",
+          "n8"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n2": {
+            "x": 292,
+            "y": 48
+          },
+          "n3": {
+            "x": 536,
+            "y": 48
+          },
+          "n8": {
+            "x": 536,
+            "y": 180
+          },
+          "n4": {
+            "x": 780,
+            "y": 48
+          },
+          "n5": {
+            "x": 1024,
+            "y": 48
+          },
+          "n7": {
+            "x": 1268,
+            "y": 48
+          },
+          "n6": {
+            "x": 1512,
+            "y": 48
+          }
+        },
+        "width": 1756,
+        "height": 312
+      }
+    },
+    "Online order fulfillment": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Browse products",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Add to basket",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Review checkout",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Authorize payment",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Payment confirmed",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Pack order",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Ship parcel",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Delivery confirmed",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n9",
+            "label": "Payment review",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n10",
+            "label": "Cancel order",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Choose item",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Continue",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Submit payment",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Approved",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n9",
+            "label": "Review needed",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n9",
+            "target": "n5",
+            "label": "Release hold",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "Fulfil",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n6",
+            "target": "n7",
+            "label": "Dispatch",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n7",
+            "target": "n8",
+            "label": "Delivered",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n9",
+            "target": "n10",
+            "label": "Declined",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n8",
+          "n10"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n2": {
+            "x": 292,
+            "y": 48
+          },
+          "n3": {
+            "x": 536,
+            "y": 48
+          },
+          "n4": {
+            "x": 780,
+            "y": 48
+          },
+          "n9": {
+            "x": 1024,
+            "y": 48
+          },
+          "n10": {
+            "x": 1268,
+            "y": 48
+          },
+          "n5": {
+            "x": 1268,
+            "y": 180
+          },
+          "n6": {
+            "x": 1512,
+            "y": 48
+          },
+          "n7": {
+            "x": 1756,
+            "y": 48
+          },
+          "n8": {
+            "x": 2000,
+            "y": 48
+          }
+        },
+        "width": 2244,
+        "height": 312
+      }
+    },
+    "Payment reconciliation": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Import statements",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Match transactions",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Auto-match",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Manual review",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Record adjustment",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Close period",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Flag missing record",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Resolve difference",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Statements loaded",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Exact match",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n4",
+            "label": "Difference found",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n7",
+            "label": "No record",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Adjustment approved",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n8",
+            "label": "Record located",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n7",
+            "target": "n8",
+            "label": "Source located",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n8",
+            "target": "n6",
+            "label": "Balanced",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n6",
+            "label": "Matched",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n6",
+          "n7"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n2": {
+            "x": 292,
+            "y": 48
+          },
+          "n3": {
+            "x": 536,
+            "y": 48
+          },
+          "n7": {
+            "x": 536,
+            "y": 180
+          },
+          "n4": {
+            "x": 536,
+            "y": 312
+          },
+          "n5": {
+            "x": 780,
+            "y": 48
+          },
+          "n8": {
+            "x": 780,
+            "y": 180
+          },
+          "n6": {
+            "x": 1024,
+            "y": 48
+          }
+        },
+        "width": 1268,
+        "height": 444
+      }
+    },
+    "Purchase approval": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Submit purchase",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Check budget",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Manager review",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Finance review",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Place order",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Confirm delivery",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Revise request",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Decline request",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "New request",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Within budget",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n7",
+            "label": "Over budget",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Approved",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n8",
+            "label": "Declined",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Approved",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n7",
+            "label": "Needs changes",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "Delivered",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n6",
+          "n8"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n2": {
+            "x": 292,
+            "y": 48
+          },
+          "n3": {
+            "x": 536,
+            "y": 48
+          },
+          "n8": {
+            "x": 780,
+            "y": 48
+          },
+          "n4": {
+            "x": 780,
+            "y": 180
+          },
+          "n5": {
+            "x": 1024,
+            "y": 48
+          },
+          "n7": {
+            "x": 1024,
+            "y": 180
+          },
+          "n6": {
+            "x": 1268,
+            "y": 48
+          }
+        },
+        "width": 1512,
+        "height": 312
+      }
+    },
+    "Software release": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Code change",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Run checks",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Build package",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Review release",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Deploy safely",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Verify service",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Correct failure",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Stop release",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Commit",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Pass",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n7",
+            "label": "Fail",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Package ready",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Approved",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n8",
+            "label": "Rejected",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "Release",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n6",
+            "target": "n7",
+            "label": "Issue found",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n7",
+            "target": "n2",
+            "label": "Retry",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n6",
+          "n8"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n3": {
+            "x": 292,
+            "y": 48
+          },
+          "n7": {
+            "x": 292,
+            "y": 180
+          },
+          "n5": {
+            "x": 292,
+            "y": 312
+          },
+          "n4": {
+            "x": 292,
+            "y": 444
+          },
+          "n2": {
+            "x": 292,
+            "y": 576
+          },
+          "n6": {
+            "x": 292,
+            "y": 708
+          },
+          "n8": {
+            "x": 536,
+            "y": 48
+          }
+        },
+        "width": 780,
+        "height": 840
+      }
+    },
+    "Warehouse replenishment": {
+      "metadata": {
+        "example": true,
+        "data": "synthetic"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Check stock",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n2",
+            "label": "Forecast demand",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n3",
+            "label": "Compare threshold",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n4",
+            "label": "Request replenishment",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n5",
+            "label": "Receive shipment",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n6",
+            "label": "Update inventory",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n7",
+            "label": "Wait for review",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          },
+          {
+            "id": "n8",
+            "label": "Review forecast",
+            "status": "ready",
+            "attempts": 0,
+            "branch_id": "default",
+            "details": {}
+          }
+        ],
+        "edges": [
+          {
+            "source": "n1",
+            "target": "n2",
+            "label": "Inventory snapshot",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "label": "Demand forecast",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "label": "Below target",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n3",
+            "target": "n7",
+            "label": "Stock sufficient",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "label": "Order approved",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "label": "Checked",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n6",
+            "target": "n1",
+            "label": "Inventory updated",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n7",
+            "target": "n8",
+            "label": "Review cycle",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          },
+          {
+            "source": "n8",
+            "target": "n2",
+            "label": "Forecast revised",
+            "kind": "connection",
+            "observed": false,
+            "evidence": {}
+          }
+        ],
+        "entries": [
+          "n1"
+        ],
+        "exits": [
+          "n6",
+          "n7"
+        ],
+        "positions": {
+          "n1": {
+            "x": 48,
+            "y": 48
+          },
+          "n3": {
+            "x": 48,
+            "y": 180
+          },
+          "n2": {
+            "x": 48,
+            "y": 312
+          },
+          "n5": {
+            "x": 48,
+            "y": 444
+          },
+          "n4": {
+            "x": 48,
+            "y": 576
+          },
+          "n8": {
+            "x": 48,
+            "y": 708
+          },
+          "n6": {
+            "x": 48,
+            "y": 840
+          },
+          "n7": {
+            "x": 48,
+            "y": 972
+          }
+        },
+        "width": 292,
+        "height": 1104
+      }
+    }
+  }
+}

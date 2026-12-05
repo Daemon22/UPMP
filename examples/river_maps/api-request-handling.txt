@@ -1,0 +1,10 @@
+API request handling
+Receive API call [n1]
+    └── HTTPS request: Authenticate caller [n2]
+        ├── Credentials valid: Check rate limit [n3]
+        │   ├── Within limit: Validate payload [n4]
+        │   │   ├── Payload valid: Run operation [n5]
+        │   │   │   └── Complete: Return response [n6]
+        │   │   └── Payload invalid: Reject request [n7]
+        │   └── Rate limited: Ask caller to retry [n8]
+        └── Credentials invalid: ↪ Reject request [n7]

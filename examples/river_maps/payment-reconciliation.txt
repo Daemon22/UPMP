@@ -1,0 +1,11 @@
+Payment reconciliation
+Import statements [n1]
+    └── Statements loaded: Match transactions [n2]
+        ├── Exact match: Auto-match [n3]
+        │   └── Matched: Close period [n6]
+        ├── Difference found: Manual review [n4]
+        │   ├── Adjustment approved: Record adjustment [n5]
+        │   └── Record located: Resolve difference [n8]
+        │       └── Balanced: ↪ Close period [n6]
+        └── No record: Flag missing record [n7]
+            └── Source located: ↪ Resolve difference [n8]

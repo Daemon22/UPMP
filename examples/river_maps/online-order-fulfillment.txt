@@ -1,0 +1,12 @@
+Online order fulfillment
+Browse products [n1]
+    └── Choose item: Add to basket [n2]
+        └── Continue: Review checkout [n3]
+            └── Submit payment: Authorize payment [n4]
+                ├── Approved: Payment confirmed [n5]
+                │   └── Fulfil: Pack order [n6]
+                │       └── Dispatch: Ship parcel [n7]
+                │           └── Delivered: Delivery confirmed [n8]
+                └── Review needed: Payment review [n9]
+                    ├── Release hold: ↪ Payment confirmed [n5]
+                    └── Declined: Cancel order [n10]

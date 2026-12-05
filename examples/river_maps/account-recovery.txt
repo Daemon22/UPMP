@@ -1,0 +1,10 @@
+Account recovery
+Request recovery [n1]
+    └── Submit address: Find account [n2]
+        ├── Account found: Send one-time link [n3]
+        │   └── Open link: Verify link [n4]
+        │       ├── Valid link: Set new password [n5]
+        │       │   └── Updated: Sign in [n6]
+        │       └── Expired: Link expired [n8]
+        │           └── Try again: ↪ Request recovery [n1]
+        └── No match: No matching account [n7]
