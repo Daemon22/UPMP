@@ -7,9 +7,38 @@
 From a checkout with UPMP installed:
 
 ```powershell
-upmp-scan C:\path\to\project --output project-flowcatalog.json
-upmp-map project-flowcatalog.json --format tree
+river C:\path\to\project map
+river C:\path\to\project open
 ```
+
+You can target a local project by exact folder name. UPMP searches the current
+directory, Downloads, Documents, and Projects, or a caller-supplied root. If
+the name matches multiple folders, use the full path or `--root` to
+disambiguate:
+
+```powershell
+river zig-dash map
+river zig-dash open
+river "software release" open --process "Software release"
+```
+
+`map` scans and saves `.upmp/flowcatalog.json`. `open` creates an interactive
+SVG in `.upmp/maps/` and opens it in a browser. It does not start the repository,
+run scripts, or execute workflow steps. With no action, `open` is the default.
+Use `--no-browser` to write the SVG without launching a viewer.
+
+`watch` re-scans recognized project files when they change:
+
+```powershell
+river zig-dash watch
+```
+
+This watches source changes and refreshes static maps; it does not claim to
+monitor runtime success. Actual execution monitoring requires a UPMP runtime
+adapter to supply observed events.
+
+The lower-level `upmp-scan` and `upmp-map` commands and their Python module
+entry points remain available.
 
 During development, run the module directly from the UPMP repository:
 

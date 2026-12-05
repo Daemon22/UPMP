@@ -247,14 +247,15 @@ code or send source to a model or network service:
 
 ```bash
 python -m pip install .
-upmp-scan ./my-project --output process-map.json
-upmp-map process-map.json --format tree
+river ./my-project map
+river ./my-project open
 ```
 
 The scanner reports declared structure only. It does not guess business
 meaning, runtime call order, or behavior that is not explicit in the source.
 See [docs/PROJECT_SCANNER.md](docs/PROJECT_SCANNER.md) for supported inputs
-and limits.
+limits, project-name lookup, and `watch` behavior. `open` displays a standalone
+river SVG without running repository code.
 
 ## Current limits
 
