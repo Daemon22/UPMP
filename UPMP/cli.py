@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sys
 import time
 import webbrowser
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Iterable, Optional
 
@@ -159,22 +162,76 @@ def _snapshot(project: Path) -> dict[str, tuple[int, int]]:
     return snapshot
 
 
-def _watch(project: Path, output: Path, interval: float) -> int:
+def _watch(project: Path, output: Path, interval: float,
+           process_id: Optional[str] = None, *, no_browser: bool = False) -> int:
     if interval <= 0:
         raise ValueError("--interval must be greater than zero")
-    _scan(project, output)
+    catalog = _scan(project, output)
+    selected = _choose_process(catalog, process_id)
+    slug = re.sub(r"[^a-z0-9]+", "-", selected.casefold()).strip("-") or "process"
+    map_path = project / ".upmp" / "maps" / f"{slug}.svg"
+    map_path.parent.mkdir(parents=True, exist_ok=True)
+    state = {"version": 1, "svg": render_svg(catalog.get(selected), title=selected), "process": selected}
+    map_path.write_text(state["svg"], encoding="utf-8")
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):  # noqa: N802 - stdlib HTTP handler API
+            if self.path.startswith("/map.svg"):
+                payload = state["svg"].encode("utf-8")
+                content_type = "image/svg+xml; charset=utf-8"
+            elif self.path == "/version":
+                payload = json.dumps({"version": state["version"], "process": state["process"]}).encode("utf-8")
+                content_type = "application/json; charset=utf-8"
+            elif self.path == "/" or self.path.startswith("/?"):
+                page = '''<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UPMP live river</title><style>html,body{margin:0;width:100%;height:100%;background:#081421}object{display:block;width:100%;height:100%}</style><object id="river" type="image/svg+xml" data="/map.svg"></object><script>let v=1;setInterval(async()=>{try{const r=await fetch('/version',{cache:'no-store'});const d=await r.json();if(d.version!==v){v=d.version;document.querySelector('#river').data='/map.svg?v='+v;document.title='UPMP live river · '+d.process}}catch{}},700)</script>'''
+                payload = page.encode("utf-8")
+                content_type = "text/html; charset=utf-8"
+            else:
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(payload)
+
+        def log_message(self, *_args):
+            return
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    server.daemon_threads = True
+    server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+    server_thread.start()
     current = _snapshot(project)
-    print("Watching recognized project files. Changes refresh the static map; project code is never executed. Press Ctrl+C to stop.")
+    url = f"http://127.0.0.1:{server.server_port}/"
+    print(f"Live river viewer: {url}")
+    print("The river is animated and refreshes when recognized project files change. Project code is not executed; runtime success is not inferred.")
+    print("Press Ctrl+C to stop watching.")
+    if not no_browser:
+        webbrowser.open(url)
     try:
         while True:
             time.sleep(interval)
             updated = _snapshot(project)
             if updated != current:
                 current = updated
-                print("Project files changed; refreshing map…")
-                _scan(project, output)
+                print("Project files changed; refreshing live map…")
+                catalog = _scan(project, output)
+                if selected not in catalog.process_ids:
+                    selected = catalog.process_ids[0]
+                state["process"] = selected
+                state["svg"] = render_svg(catalog.get(selected), title=selected)
+                state["version"] += 1
+                slug = re.sub(r"[^a-z0-9]+", "-", selected.casefold()).strip("-") or "process"
+                map_path = project / ".upmp" / "maps" / f"{slug}.svg"
+                map_path.parent.mkdir(parents=True, exist_ok=True)
+                map_path.write_text(state["svg"], encoding="utf-8")
     except KeyboardInterrupt:
         print("Stopped watching.")
+    finally:
+        server.shutdown()
+        server.server_close()
     return 0
 
 
@@ -197,7 +254,7 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
             _scan(project, catalog_path)
             return 0
         if args.action == "watch":
-            return _watch(project, catalog_path, args.interval)
+            return _watch(project, catalog_path, args.interval, args.process, no_browser=args.no_browser)
         return _open(project, catalog_path, args.process, no_browser=args.no_browser)
     except (OSError, ValueError) as error:
         print(f"upmp: {error}", file=sys.stderr)

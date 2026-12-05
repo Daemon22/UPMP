@@ -22,10 +22,10 @@ river zig-dash open
 river "software release" open --process "Software release"
 ```
 
-`map` scans and saves `.upmp/flowcatalog.json`. `open` creates an interactive
-SVG in `.upmp/maps/` and opens it in a browser. It does not start the repository,
-run scripts, or execute workflow steps. With no action, `open` is the default.
-Use `--no-browser` to write the SVG without launching a viewer.
+`map` scans and saves `.upmp/flowcatalog.json`. `open` creates an interactive,
+animated SVG in `.upmp/maps/` and opens it in a browser. It does not start the
+repository, run scripts, or execute workflow steps. With no action, `open` is
+the default. Use `--no-browser` to write the SVG without launching a viewer.
 
 `watch` re-scans recognized project files when they change:
 
@@ -33,9 +33,10 @@ Use `--no-browser` to write the SVG without launching a viewer.
 river zig-dash watch
 ```
 
-This watches source changes and refreshes static maps; it does not claim to
-monitor runtime success. Actual execution monitoring requires a UPMP runtime
-adapter to supply observed events.
+This starts a loopback-only local viewer and refreshes it when recognized
+source files change. It watches repository structure, not runtime success.
+Actual execution monitoring requires a UPMP runtime adapter to supply observed
+events; without those events the display never claims a flow succeeded.
 
 The lower-level `upmp-scan` and `upmp-map` commands and their Python module
 entry points remain available.

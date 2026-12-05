@@ -254,8 +254,10 @@ river ./my-project open
 The scanner reports declared structure only. It does not guess business
 meaning, runtime call order, or behavior that is not explicit in the source.
 See [docs/PROJECT_SCANNER.md](docs/PROJECT_SCANNER.md) for supported inputs
-limits, project-name lookup, and `watch` behavior. `open` displays a standalone
-river SVG without running repository code.
+limits, project-name lookup, and `watch` behavior. `open` displays an animated,
+interactive river SVG without running repository code. `watch` refreshes the
+viewer when recognized source files change; it needs a runtime adapter to
+report actual process success or failure.
 
 ## Current limits
 

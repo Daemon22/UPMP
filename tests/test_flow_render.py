@@ -22,4 +22,6 @@ def test_svg_preserves_all_declared_nodes_and_edges_without_inventing_spine():
     assert len(tributaries) == len(graph.edges)
     assert labels == {"continue", "recover", "repeat"}
     assert root.find(".//svg:script", namespace) is not None
+    assert root.find(".//svg:marker", namespace) is None
+    assert root.find(".//svg:g[@class='tributary']/svg:path[@class='flow-current']", namespace) is not None
     assert "NO GUESSED ROUTES" in "".join(root.itertext())
