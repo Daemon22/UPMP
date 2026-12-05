@@ -46,7 +46,7 @@ ID. The key must have `maps:write` scope. Set the values in the terminal; do not
 put the key in shell history or commit it:
 
 ```powershell
-$env:UPMP_API_KEY = "<one-time project key>"
+$env:UPMP_API_KEY = Read-Host "Paste one-time project key"
 $env:UPMP_SOURCE_ID = "<source ID from Interface Lab>"
 river C:\path\to\project publish
 ```
