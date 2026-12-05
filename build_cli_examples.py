@@ -2,7 +2,7 @@ from pathlib import Path
 import json
 
 from UPMP.flow_graph import FlowCatalog, FlowNode, FlowEdge, build_flow_graph
-from UPMP.flow_render import render_tree, render_mermaid
+from UPMP.flow_render import render_tree, render_mermaid, render_svg
 import re
 
 examples = {
@@ -72,3 +72,4 @@ for title, graph_data in catalog._processes.items():
     slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
     (out / f"{slug}.txt").write_text(render_tree(graph, title=title) + "\n", encoding="utf-8")
     (out / f"{slug}.mmd").write_text(render_mermaid(graph, title=title) + "\n", encoding="utf-8")
+    (out / f"{slug}.svg").write_text(render_svg(graph, title=title), encoding="utf-8")

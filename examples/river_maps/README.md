@@ -1,6 +1,6 @@
 # UPMP river maps for CLI and integrations
 
-These examples use fictional workflows. They are plain command-line output, Mermaid source, and a catalog JSON file. There are no app pages or website previews in this set.
+These examples use fictional workflows. Each one has a plain command-line tree (`.txt`), Mermaid source (`.mmd`), and a standalone interactive river map (`.svg`). `catalog.json` contains all 16 for CLI rendering. There are no app pages or website previews in this set.
 
 ## Read in a terminal
 
@@ -27,6 +27,10 @@ python -m UPMP.flow_cli ..\..\outputs\river-map-cli-examples\catalog.json --proc
 ## Plug into a flowchart tool
 
 Each `.mmd` file contains Mermaid flowchart source for one example. Paste it into a Mermaid-compatible editor or documentation tool. The same catalog can be loaded by other tools that read UPMP FlowCatalog JSON.
+
+## Open the river view
+
+Open any `.svg` file directly in a browser or an SVG-compatible viewer. Click a tributary to focus it; use Reset or Esc to return to the whole flow. The river SVGs are self-contained and do not launch the UPMP app.
 
 ## Included examples
 
