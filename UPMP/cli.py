@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -12,10 +13,14 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Iterable, Optional
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 from .flow_graph import FlowCatalog
 from .flow_render import render_svg
 from .project_scan import IGNORED_DIRS, scan_repository
+
+DEFAULT_API_ENDPOINT = "https://upmp-interface-lab.vercel.app/api/upmp/v1/catalog"
 
 
 def _search_roots(cwd: Path, supplied: list[str]) -> list[Path]:
@@ -128,6 +133,47 @@ def _open(project: Path, catalog_path: Path, process_id: Optional[str],
     return 0
 
 
+def _publish(project: Path, catalog_path: Path, endpoint: Optional[str] = None) -> dict:
+    """Publish a local source map to its existing, project-scoped Interface Lab source."""
+    api_key = os.environ.get("UPMP_API_KEY", "").strip()
+    source_id = os.environ.get("UPMP_SOURCE_ID", "").strip()
+    if not api_key or not source_id:
+        raise ValueError(
+            "Publishing requires UPMP_API_KEY and UPMP_SOURCE_ID from the existing Interface Lab project."
+        )
+    url = (endpoint or os.environ.get("UPMP_API_URL") or DEFAULT_API_ENDPOINT).strip()
+    if not url.startswith("https://"):
+        raise ValueError("The UPMP API endpoint must use HTTPS.")
+    catalog = FlowCatalog.load(catalog_path) if catalog_path.is_file() else _scan(project, catalog_path)
+    if not catalog.process_ids:
+        raise ValueError("No supported declared flows were found in this project.")
+    serialized = json.dumps(catalog.to_dict(), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    revision = hashlib.sha256(serialized.encode("utf-8")).hexdigest()
+    payload = json.dumps({
+        "source_id": source_id,
+        "revision": revision,
+        "catalog": catalog.to_dict(),
+    }, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    if len(payload) > 1_000_000:
+        raise ValueError("The mapped catalog exceeds the Interface Lab API's 1 MB limit.")
+    request = Request(url, data=payload, method="POST", headers={
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    })
+    try:
+        with urlopen(request, timeout=20) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except HTTPError as error:
+        raise ValueError(f"Interface Lab rejected the map (HTTP {error.code}); check the project key, source ID, and map format.") from None
+    except (URLError, TimeoutError, OSError):
+        raise ValueError("Could not reach the configured Interface Lab API endpoint.") from None
+    if not isinstance(result, dict) or result.get("saved") is not True:
+        raise ValueError("Interface Lab returned an unexpected response while saving the map.")
+    print(f"Published {result.get('process_count', len(catalog.process_ids))} flow(s) to the existing Interface Lab project.")
+    print(f"Source revision: {revision[:12]}")
+    return result
+
+
 def _snapshot(project: Path) -> dict[str, tuple[int, int]]:
     snapshot = {}
     for base, dirs, names in os.walk(project, followlinks=False):
@@ -163,11 +209,14 @@ def _snapshot(project: Path) -> dict[str, tuple[int, int]]:
 
 
 def _watch(project: Path, output: Path, interval: float,
-           process_id: Optional[str] = None, *, no_browser: bool = False) -> int:
+           process_id: Optional[str] = None, *, no_browser: bool = False,
+           publish: bool = False, endpoint: Optional[str] = None) -> int:
     if interval <= 0:
         raise ValueError("--interval must be greater than zero")
     catalog = _scan(project, output)
     selected = _choose_process(catalog, process_id)
+    if publish:
+        _publish(project, output, endpoint)
     slug = re.sub(r"[^a-z0-9]+", "-", selected.casefold()).strip("-") or "process"
     map_path = project / ".upmp" / "maps" / f"{slug}.svg"
     map_path.parent.mkdir(parents=True, exist_ok=True)
@@ -227,6 +276,11 @@ def _watch(project: Path, output: Path, interval: float,
                 map_path = project / ".upmp" / "maps" / f"{slug}.svg"
                 map_path.parent.mkdir(parents=True, exist_ok=True)
                 map_path.write_text(state["svg"], encoding="utf-8")
+                if publish:
+                    try:
+                        _publish(project, output, endpoint)
+                    except ValueError as error:
+                        print(f"Publish failed: {error}", file=sys.stderr)
     except KeyboardInterrupt:
         print("Stopped watching.")
     finally:
@@ -240,12 +294,14 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
     subparsers = parser.add_subparsers(dest="command", required=True)
     river = subparsers.add_parser("river", help="map, watch, or open a local project flow")
     river.add_argument("project", help="project folder path or exact folder name")
-    river.add_argument("action", nargs="?", choices=("map", "watch", "open"), default="open")
+    river.add_argument("action", nargs="?", choices=("map", "watch", "open", "publish"), default="open")
     river.add_argument("--root", action="append", default=[], help="search this folder for a named project; repeatable")
     river.add_argument("--catalog", help="use or save this FlowCatalog path instead of .upmp/flowcatalog.json")
     river.add_argument("--process", help="flow name to open")
     river.add_argument("--no-browser", action="store_true", help="write SVG but do not open a browser")
     river.add_argument("--interval", type=float, default=1.0, help="watch polling interval in seconds")
+    river.add_argument("--publish", action="store_true", help="publish initial and changed maps from watch to the existing Interface Lab project")
+    river.add_argument("--endpoint", help="existing Interface Lab catalog API endpoint (or UPMP_API_URL)")
     args = parser.parse_args(list(argv) if argv is not None else None)
     try:
         project = locate_project(args.project, roots=args.root)
@@ -254,7 +310,12 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
             _scan(project, catalog_path)
             return 0
         if args.action == "watch":
-            return _watch(project, catalog_path, args.interval, args.process, no_browser=args.no_browser)
+            return _watch(project, catalog_path, args.interval, args.process,
+                          no_browser=args.no_browser, publish=args.publish, endpoint=args.endpoint)
+        if args.action == "publish":
+            _scan(project, catalog_path)
+            _publish(project, catalog_path, args.endpoint)
+            return 0
         return _open(project, catalog_path, args.process, no_browser=args.no_browser)
     except (OSError, ValueError) as error:
         print(f"upmp: {error}", file=sys.stderr)

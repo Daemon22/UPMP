@@ -38,6 +38,26 @@ source files change. It watches repository structure, not runtime success.
 Actual execution monitoring requires a UPMP runtime adapter to supply observed
 events; without those events the display never claims a flow succeeded.
 
+## Publish to the existing Interface Lab project
+
+To make the same declared map appear in the Interface Lab workspace, create a
+project API key there, add the local folder as a source, and copy that source's
+ID. The key must have `maps:write` scope. Set the values in the terminal; do not
+put the key in shell history or commit it:
+
+```powershell
+$env:UPMP_API_KEY = "<one-time project key>"
+$env:UPMP_SOURCE_ID = "<source ID from Interface Lab>"
+river C:\path\to\project publish
+```
+
+For ongoing updates, `river C:\path\to\project watch --publish` watches the
+same recognized source files and posts each newly mapped catalog to the
+existing `upmp-interface-lab.vercel.app` project. It uses the project-scoped
+API endpoint; it does not create a Vercel project or upload repository files.
+The map content is stored as private project data. Set `UPMP_API_URL` only when
+the existing Interface Lab API uses a different endpoint.
+
 The lower-level `upmp-scan` and `upmp-map` commands and their Python module
 entry points remain available.
 
